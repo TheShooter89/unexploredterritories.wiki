@@ -33,4 +33,5 @@ herbelow are listed all common `Artifact` properties, relative _caveat_ or impor
 | `description` | _String_ | _"A wide round space sorrounded by trees, so dense you cannot see past."_ | description of the artifact | this description will be used as default printed output for any artifact outside interaction |
 | `exits` | _Vec\<Artifact\>_ |   | list of connection with other `Scene` where user can navigate to |   |
 | `items` | _Vec\<Artifact\>_ |   | list of item contained inside the artifact or within its reach | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if it’s a box, items is the list of object you can find opening the box, nevertheless, if `Artifact` is a room, `items` is the list you can see/find inside this room and if the above mentioned box is inside the room ths list will contain only a reference to the box itself rather than its child content |
+| `areas` | _Vec\<Artifact\>_ |   | list of `Artifact` areas (or parts) user can explore/inspect |   |
 
