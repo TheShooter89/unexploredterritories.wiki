@@ -1,1 +1,1 @@
-Welcome to the unexploredterritories wiki!
+simple textual game written in `rust`
