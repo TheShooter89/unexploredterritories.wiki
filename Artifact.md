@@ -1,5 +1,7 @@
 # `Artifact`
 
+## Introduction
+
 at the deepest core of the game is the `Artifact` entity.
 
 everything "concrete" in the game is an `Artifact`, even the game itself. `Artifact`s can contain other `Artifact`s and can connect to `Scenes` through their `exits`
@@ -19,3 +21,12 @@ an _object_:
 > objects can contain other objects (a pocket can contain coins and a key), stored in `items` property as a list of `Artifact`s
 
 > the same pattern applies to other possible "object specific" properties, such as `hitpoints` for object maximum health or `current_hitpoints` for current object health
+
+## Properties
+
+herbelow are listed all common `Artifact` properties, relative _caveat_ or important side-behaviour are listed before the table
+
+| _Artifact_ property | type | examples | description | NOTE |
+| ------------------- | - | - | - | - |
+| `name` | _String_ | _“The Forest Clearing”_ | name of the artifact | this name will be used as default output text for titles and sections referred to this artifact |
+| `name_code` | _String_ | _“FOREST_CLEARING”_ | a standardized constant-style name of the artifact | this is supposed to be used by other game modules/functions to programmatically identify the artifact |
