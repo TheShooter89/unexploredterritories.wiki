@@ -1,6 +1,4 @@
-# `Artifact`
-
-## Introduction
+# Overview
 
 at the deepest core of the game is the `Artifact` entity.
 
@@ -22,11 +20,11 @@ an _object_:
 
 > the same pattern applies to other possible "object specific" properties, such as `hitpoints` for object maximum health or `current_hitpoints` for current object health
 
-## Properties
+# Properties
 
 herebelow are listed all `Artifact` objects properties 
 
-### common
+## common
 properties that are common to all `Artifact` objects
 
 | _Artifact_ property | type | examples | description | NOTE |
@@ -36,7 +34,7 @@ properties that are common to all `Artifact` objects
 | `description` | _String_ | _"A wide round space sorrounded by trees, so dense you cannot see past."_ | description of the artifact | this description will be used as default printed output for any artifact outside interaction |
 | `items` | _Vec\<Artifact\>_ |   | list of item contained inside the artifact or within its reach | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if it’s a box, items is the list of object you can find opening the box, nevertheless, if `Artifact` is a room, `items` is the list of objects you can see/find inside this room and if the above mentioned box is inside the room this list will contain only a reference to the box itself rather than its child content |
 
-### Room
+## Room
 properties of an `Artifact` representing a room
 some properties may be in common with other `Artifact` object blueprints (i.e.: `items` property is in common between `Room` and `ObjectContainer`)
 
