@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 `State` entity holds a snapshot of current game global data shared and used by every other running parts of the game, as a _single source of truth_ for dynamic/derived data manipulation
 
