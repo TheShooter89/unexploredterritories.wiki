@@ -9,14 +9,14 @@ everything "concrete" in the game is an `Artifact`, even the game itself. `Artif
 all `Artifact`s share the same properties blueprint, the type, role, capabilities of an `Artifact` are inferred by the set of properties of the intance itself, for example
 
 a _room_:
-> if `Artifact` represents a room, its `exits` property would not be `none` and would hold the list of other rooms (or open areas, for what matter) that are accessible from the current room, in the form of `Scene` entities
+> if `Artifact` represents a room, its `exits` property would not be `None` and would hold the list of other rooms (or open areas, for what matter) that are accessible from the current room, in the form of `Scene` entities
 
 > at the same time, this room may hold some objects, which would be listed in `items` property, as `Artifact` entities
 
 > the same pattern applies to other possible "room specific" properties, such as `areas` for explorable areas of the room
 
 an _object_:
-> if `Artifact` represents an object, `exits` property is `none` and `weight` property may be set to '9', while `powers` property may be `true` and holding the object magical powers in a form of `Artifact`s list
+> if `Artifact` represents an object, `exits` property is `None` and `weight` property may be set to '9', while `powers` property may be `true` and holding the object magical powers in a form of `Artifact`s list
 
 > objects can contain other objects (a pocket can contain coins and a key), stored in `items` property as a list of `Artifact`s
 
