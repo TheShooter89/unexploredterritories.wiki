@@ -13,5 +13,6 @@ As a generic, Layman terms, overview, base idea is that everything "concrete" in
 for further insights, check module or feature wiki:
 * [`Artifact`](https://github.com/TheShooter89/unexploredterritories/wiki/Artifact)
 * [`Scene`](https://github.com/TheShooter89/unexploredterritories/wiki/Scene)
+* [`State`](https://github.com/TheShooter89/unexploredterritories/wiki/State)
 * [`Command`]()
 * [`Parser`]()
