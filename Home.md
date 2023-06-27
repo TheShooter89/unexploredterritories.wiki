@@ -1,4 +1,4 @@
-# unexplored-territories <sub>(v.0.1.0-alpha)</sub>
+# unexplored-territories
 
 simple textual game written in `rust`
 
