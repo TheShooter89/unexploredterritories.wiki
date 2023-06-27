@@ -2,7 +2,7 @@
 
 simple textual game written in `rust`
 
-#### structure and implementation
+## Structure and implementation
 
 the game engine revolves around some foundational core components, like: `Artifact`, `Command`, `Scene` and `Parser` (some more may be added in the future as new feature)
 
