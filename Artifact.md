@@ -54,12 +54,62 @@ such ideas are heavily inspired by ECS (Entity Component Systems) pattern, with 
 use std::collections::HashMap;
 
 enum Property {
-    Name(String),
-    Description(String),
-    Exits(Vec<String>),
-    Items(Vec<String>),
-    Commands(Vec<String>),
+    Name(NameProperty),
+    Description(DescriptionProperty),
+    Exits(ExitsProperty),
+    Items(ItemsProperty),
+    Commands(CommandsProperty),
     Health(HealthProperty),
+}
+
+struct NameProperty {
+    value: String,
+}
+
+impl NameProperty {
+    fn new(value: String) -> Self {
+        NameProperty { value }
+    }
+}
+
+struct DescriptionProperty {
+    value: String,
+}
+
+impl DescriptionProperty {
+    fn new(value: String) -> Self {
+        DescriptionProperty { value }
+    }
+}
+
+struct ExitsProperty {
+    value: Vec<String>,
+}
+
+impl ExitsProperty {
+    fn new(value: Vec<String>) -> Self {
+        ExitsProperty { value }
+    }
+}
+
+struct ItemsProperty {
+    value: Vec<String>,
+}
+
+impl ItemsProperty {
+    fn new(value: Vec<String>) -> Self {
+        ItemsProperty { value }
+    }
+}
+
+struct CommandsProperty {
+    value: Vec<String>,
+}
+
+impl CommandsProperty {
+    fn new(value: Vec<String>) -> Self {
+        CommandsProperty { value }
+    }
 }
 
 struct HealthProperty {
@@ -73,75 +123,92 @@ impl HealthProperty {
 }
 
 struct Artifact {
-    properties: HashMap<Property, Property>,
+    properties: HashMap<Property, Box<dyn PropertyTrait>>,
 }
 
 impl Artifact {
     fn new() -> Self {
         let mut properties = HashMap::new();
-        properties.insert(Property::Name(String::new()), Property::Name(String::new()));
-        properties.insert(Property::Description(String::new()), Property::Description(String::new()));
-        properties.insert(Property::Exits(Vec::new()), Property::Exits(Vec::new()));
-        properties.insert(Property::Items(Vec::new()), Property::Items(Vec::new()));
+        properties.insert(Property::Name(NameProperty::new(String::new())), Box::new(NameProperty::new(String::new())) as Box<dyn PropertyTrait>);
+        properties.insert(Property::Description(DescriptionProperty::new(String::new())), Box::new(DescriptionProperty::new(String::new())) as Box<dyn PropertyTrait>);
+        properties.insert(Property::Exits(ExitsProperty::new(Vec::new())), Box::new(ExitsProperty::new(Vec::new())) as Box<dyn PropertyTrait>);
+        properties.insert(Property::Items(ItemsProperty::new(Vec::new())), Box::new(ItemsProperty::new(Vec::new())) as Box<dyn PropertyTrait>);
+        properties.insert(Property::Commands(CommandsProperty::new(Vec::new())), Box::new(CommandsProperty::new(Vec::new())) as Box<dyn PropertyTrait>);
         Artifact { properties }
     }
 
-    fn add_property(&mut self, key: Property, value: Property) {
-        self.properties.insert(key, value);
+    fn add_property<P>(&mut self, key: Property, value: P)
+    where
+        P: Into<Box<dyn PropertyTrait>>,
+    {
+        self.properties.insert(key, value.into());
     }
 
-    fn replace_property(&mut self, key: Property, value: Property) {
-        self.properties.insert(key, value);
+    fn replace_property<P>(&mut self, key: Property, value: P)
+    where
+        P: Into<Box<dyn PropertyTrait>>,
+    {
+        self.properties.insert(key, value.into());
     }
 
     fn remove_property(&mut self, key: &Property) {
         self.properties.remove(key);
     }
 
-    fn get_property(&self, key: &Property) -> Option<&Property> {
-        self.properties.get(key)
+    fn get_property(&self, key: &Property) -> Option<&dyn PropertyTrait> {
+        self.properties.get(key).map(|p| p.as_ref())
     }
 
-    fn get_property_mut(&mut self, key: &Property) -> Option<&mut Property> {
-        self.properties.get_mut(key)
+    fn get_property_mut(&mut self, key: &Property) -> Option<&mut dyn PropertyTrait> {
+        self.properties.get_mut(key).map(|p| p.as_mut())
     }
 }
+
+trait PropertyTrait {}
+
+impl PropertyTrait for NameProperty {}
+impl PropertyTrait for DescriptionProperty {}
+impl PropertyTrait for ExitsProperty {}
+impl PropertyTrait for ItemsProperty {}
+impl PropertyTrait for CommandsProperty {}
+impl PropertyTrait for HealthProperty {}
 
 fn main() {
     let mut artifact = Artifact::new();
 
-    artifact.add_property(Property::Commands(vec!["command1".to_string(), "command2".to_string()]));
+    artifact.add_property(Property::Commands, Property::Commands(CommandsProperty::new(vec!["command1".to_string(), "command2".to_string()])));
     artifact.add_property(Property::Health, Property::Health(HealthProperty::new(98)));
+    artifact.add_property(Property::Name, Property::Name(NameProperty::new("Custom Name".to_string())));
 
-    if let Some(name) = artifact.get_property(&Property::Name(String::new())) {
-        if let Property::Name(name) = name {
-            println!("Name: {}", name);
+    if let Some(name) = artifact.get_property(&Property::Name) {
+        if let Some(name_property) = name.downcast_ref::<NameProperty>() {
+            println!("Name: {}", name_property.value);
         }
     }
 
-    if let Some(description) = artifact.get_property(&Property::Description(String::new())) {
-        if let Property::Description(description) = description {
-            println!("Description: {}", description);
+    if let Some(description) = artifact.get_property(&Property::Description) {
+        if let Some(description_property) = description.downcast_ref::<DescriptionProperty>() {
+            println!("Description: {}", description_property.value);
         }
     }
 
-    if let Some(commands) = artifact.get_property(&Property::Commands(vec!["command1".to_string(), "command2".to_string()])) {
-        if let Property::Commands(commands) = commands {
-            for command in commands {
+    if let Some(commands) = artifact.get_property(&Property::Commands) {
+        if let Some(commands_property) = commands.downcast_ref::<CommandsProperty>() {
+            for command in &commands_property.value {
                 println!("Command: {}", command);
             }
         }
     }
 
     if let Some(health) = artifact.get_property(&Property::Health) {
-        if let Property::Health(health) = health {
-            println!("Health: {}", health.value);
+        if let Some(health_property) = health.downcast_ref::<HealthProperty>() {
+            println!("Health: {}", health_property.value);
         }
     }
 
-    artifact.remove_property(&Property::Commands(vec!["command1".to_string(), "command2".to_string()]));
+    artifact.remove_property(&Property::Commands);
 
-    if artifact.get_property(&Property::Commands(vec!["command1".to_string(), "command2".to_string()])).is_none() {
+    if artifact.get_property(&Property::Commands).is_none() {
         println!("Commands property removed.");
     }
 }
