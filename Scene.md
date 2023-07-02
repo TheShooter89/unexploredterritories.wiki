@@ -24,7 +24,7 @@ An instance of `Scene` is responsible for:
 
 | _Scene_ argument | type | examples | description | NOTE |
 | ------------------- | - | - | - | - |
-| `state` | _&mut `State`_ | _none_ | a borrowed ref to a `State` object | _none_ |
+| `state` | _&mut `State`_ | _none_ | a borrowed mutable ref to a `State` object | _none_ |
 
 # Methods
 `Scene` objects methods
