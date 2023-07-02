@@ -32,4 +32,5 @@ An instance of `Scene` is responsible for:
 | _Scene_ method | arg | arg type | arg desc | method return type | method description | NOTE |
 | ------------------- | - | - | - | - | - | - |
 | `intro` | _state_ | _&mut `State`_ | a borrowed mutable ref to a `State` object | _Option\<Ok, Err\>_ | a simple function to run as an introduction to the scene (usually before the `scene_1.play()` call) | | usually `intro()` is run before the `scene_1.play()` call |
+| `take` | _new_take_ | _Take_ | a borrowed mutable ref to a `State` object | _Option\<Ok, Err\>_ | a simple function to run as an introduction to the scene (usually before the `scene_1.play()` call) | | usually `intro()` is run before the `scene_1.play()` call |
 | `play` | _state_ | _&mut `State`_ | a borrowed mutable ref to a `State` object | _Option\<Ok, Err\>_ | run all the takes function in order | | _none_ |
