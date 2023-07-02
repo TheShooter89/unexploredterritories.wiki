@@ -11,7 +11,8 @@ An instance of `Scene` is responsible for:
 
 > additionally, `Scene` may trigger `intro()` or `leaving()` hooks for pre/post `Scene`
 
-# Properties
+# API
+## Properties
 `Scene` objects properties
 
 | _Scene_ property | type | examples | description | NOTE |
@@ -19,14 +20,14 @@ An instance of `Scene` is responsible for:
 | `takes` | _Vec\<Take\>_ | _none_ | a vector of functions (aka _takes_) that will be executed in order, once `Scene`'s method `play()` will be called | _none_ |
 | `clapboard` | _fn_ | _none_ | a function (aka _clapboard_) that will be used as `Scene` introduction/prerun | _none_ |
 
-# Constructor
+## Constructor
 `Scene` objects constructor arguments
 
 | _Scene_ argument | type | examples | description | NOTE |
 | ------------------- | - | - | - | - |
 | `state` | _&mut `State`_ | _none_ | a borrowed mutable ref to a `State` object | _none_ |
 
-# Methods
+## Methods
 `Scene` objects methods
 
 | _Scene_ method | arg | arg type | arg desc | method return type | method description | NOTE |
