@@ -12,6 +12,11 @@ An instance of `Scene` is responsible for:
 > additionally, `Scene` may trigger `intro()` or `leaving()` hooks for pre/post `Scene`
 
 # API
+import `Scene` module
+```rust
+use Scene;
+```
+
 ## Properties
 `Scene` objects properties
 
