@@ -20,31 +20,7 @@ an _object_:
 
 > the same pattern applies to other possible "object specific" properties, such as `hitpoints` for object maximum health or `current_hitpoints` for current object health
 
-# Properties
-
-herebelow are listed all `Artifact` objects properties 
-
-## common
-properties that are common to all `Artifact` objects
-
-| _Artifact_ property | type | examples | description | NOTE |
-| ------------------- | - | - | - | - |
-| `name` | _String_ | _“The Forest Clearing”_ | name of the artifact | this name will be used as default output text for titles and sections referred to this artifact |
-| `name_code` | _String_ | _“FOREST_CLEARING”_ | a standardized constant-style name of the artifact | this is supposed to be used by other game modules/functions to programmatically identify the artifact |
-| `description` | _String_ | _"A wide round space sorrounded by trees, so dense you cannot see past."_ | description of the artifact | this description will be used as default printed output for any artifact outside interaction |
-| `items` | _Vec\<Artifact\>_ |   | list of item contained inside the artifact or within its reach | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if it’s a box, items is the list of object you can find opening the box, nevertheless, if `Artifact` is a room, `items` is the list of objects you can see/find inside this room and if the above mentioned box is inside the room this list will contain only a reference to the box itself rather than its child content |
-
-## Room
-properties of an `Artifact` representing a room
-some properties may be in common with other `Artifact` object blueprints (i.e.: `items` property is in common between `Room` and `ObjectContainer`)
-
-| _Artifact_ property | type | examples | description | NOTE |
-| ------------------- | - | - | - | - |
-| `exits` | _Vec\<Artifact\>_ |   | list of connection with other `Scene` where user can navigate to |   |
-| `items` | _Vec\<Artifact\>_ |   | list of objects you can see/find inside this room | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if there's a box containting other items inside the room, this list will contain only a reference to the box itself rather than its child content |
-| `areas` | _Vec\<Artifact\>_ |   | list of `Artifact` areas (or parts) user can explore/inspect |   |
-
-# Implementation example
+# Implementation
 
 herebelow an idea of implementation (intentionally incomplete) for Artifact entity and pluggable `properties` defined as `struct`s
 
@@ -213,4 +189,29 @@ fn main() {
     }
 }
 ```
+#API
+
+## Properties
+
+herebelow are listed all `Artifact` objects properties 
+
+## common
+properties that are common to all `Artifact` objects
+
+| _Artifact_ property | type | examples | description | NOTE |
+| ------------------- | - | - | - | - |
+| `name` | _String_ | _“The Forest Clearing”_ | name of the artifact | this name will be used as default output text for titles and sections referred to this artifact |
+| `name_code` | _String_ | _“FOREST_CLEARING”_ | a standardized constant-style name of the artifact | this is supposed to be used by other game modules/functions to programmatically identify the artifact |
+| `description` | _String_ | _"A wide round space sorrounded by trees, so dense you cannot see past."_ | description of the artifact | this description will be used as default printed output for any artifact outside interaction |
+| `items` | _Vec\<Artifact\>_ |   | list of item contained inside the artifact or within its reach | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if it’s a box, items is the list of object you can find opening the box, nevertheless, if `Artifact` is a room, `items` is the list of objects you can see/find inside this room and if the above mentioned box is inside the room this list will contain only a reference to the box itself rather than its child content |
+
+## Room
+properties of an `Artifact` representing a room
+some properties may be in common with other `Artifact` object blueprints (i.e.: `items` property is in common between `Room` and `ObjectContainer`)
+
+| _Artifact_ property | type | examples | description | NOTE |
+| ------------------- | - | - | - | - |
+| `exits` | _Vec\<Artifact\>_ |   | list of connection with other `Scene` where user can navigate to |   |
+| `items` | _Vec\<Artifact\>_ |   | list of objects you can see/find inside this room | items listed here are ALWAYS visible/accessible from the `Artifact` perspective: if there's a box containting other items inside the room, this list will contain only a reference to the box itself rather than its child content |
+| `areas` | _Vec\<Artifact\>_ |   | list of `Artifact` areas (or parts) user can explore/inspect |   |
 
