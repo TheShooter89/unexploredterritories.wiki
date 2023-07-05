@@ -1,24 +1,16 @@
 # Overview
 
-at the deepest core of the game is the `Artifact` entity.
+at the deepest core of the game is the `Artifact` entity, everything "concrete" in the game is an `Artifact` instance
 
-everything "concrete" in the game is an `Artifact`, even the game itself. `Artifact`s can contain other `Artifact`s and can connect to `Scenes` through their `exits`
+each `Artifact`s contain a set of `Property` that gives its shape and handles complex internal state in a straightforward way
 
-all `Artifact`s share the same properties blueprint, the type, role, capabilities of an `Artifact` are inferred by the set of properties of the intance itself, for example
+capabilities of an `Artifact` are inferred by the set of properties of the intance itself, for example
 
 a _room_:
-> if `Artifact` represents a room, its `exits` property would not be `None` and would hold the list of other rooms (or open areas, for what matter) that are accessible from the current room, in the form of `Scene` entities
+> if `Artifact` represents a room, it will hold `Exits` property that lists other `Artifact`s references where player can jump to
 
-> at the same time, this room may hold some objects, which would be listed in `items` property, as `Artifact` entities
-
-> the same pattern applies to other possible "room specific" properties, such as `areas` for explorable areas of the room
-
-an _object_:
-> if `Artifact` represents an object, `exits` property is `None` and `weight` property may be set to '9', while `powers` property may be `true` and holding the object magical powers in a form of `Artifact`s list
-
-> objects can contain other objects (a pocket can contain coins and a key), stored in `items` property as a list of `Artifact`s
-
-> the same pattern applies to other possible "object specific" properties, such as `hitpoints` for object maximum health or `current_hitpoints` for current object health
+a _shotgun_:
+> if `Artifact` represents a weapon like a shotgun, it will hold `Ammo` property
 
 # Implementation
 
@@ -187,6 +179,78 @@ fn main() {
     if artifact.get_property(&Property::Commands).is_none() {
         println!("Commands property removed.");
     }
+}
+```
+
+further implementation example using `Property` enum and traits
+
+```rust
+#[derive(Debug)]
+pub enum PropertyName {
+    Name,
+    Description,
+    Exits,
+    Items,
+    Commands,
+    Health,
+}
+
+pub mod Property {
+    use super::PropertyName;
+
+    pub trait PropertyTrait: std::fmt::Debug {
+        fn create(args: Option<Self>) -> Self
+        where
+            Self: Sized;
+        const PROPERTY_NAME: PropertyName;
+    }
+
+    #[derive(Debug)]
+    pub struct Name {
+        pub value: Option<String>,
+    }
+    impl PropertyTrait for Name {
+        fn create(args: Option<Self>) -> Self
+        where
+            Self: Sized,
+        {
+            let value = args.and_then(|a| a.value);
+            Name { value }
+        }
+
+        const PROPERTY_NAME: PropertyName = PropertyName::Name;
+    }
+
+    // ... implement PropertyTrait for other property structs
+
+    pub fn create<T: PropertyTrait>(args: Option<T>) -> T
+    where
+        T: Sized,
+    {
+        T::create(args)
+    }
+}
+```
+
+and usage example:
+
+```rust
+use Property::PropertyTrait;
+use Property::PropertyName;
+
+fn main() {
+    let name_property = Property::create(Some(Property::Name {
+        value: Some("Example".into()),
+    }));
+    println!("{:?}", name_property);
+
+    let description_property = Property::create(Some(Property::Description {
+        value: Some("Example description".into()),
+    }));
+    println!("{:?}", description_property);
+
+    let exits_property = Property::create(None::<Property::Exits>);
+    println!("{:?}", exits_property);
 }
 ```
 
