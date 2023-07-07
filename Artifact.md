@@ -84,7 +84,7 @@ impl Artifact {
         }
     }
 
-    pub fn add<P: Into<Property>, V: 'static + std::fmt::Debug>(&mut self, property: P, value: V) {
+    pub fn add<P: Into<Property>, V: std::fmt::Debug>(&mut self, property: P, value: V) {
         self.properties.insert(property.into(), Box::new(value));
     }
 
@@ -134,14 +134,14 @@ fn main() {
 APIs for `Artifact` entities revolves around `Property` and `Artifact` implementation
 An `Artifact` holds a `properties` field composed by a list of `Property` owned instances
 
-### `Property`
+## Property
 properties available to all `Artifact` structs are implemented as a `Property` enum and represent both the shape and the state of the `Artifact` itself
 
 `Property` instances are build using a corresponding `PropertyArgs` type argument, that defines property-specific fields
 
 each `Property` variant has its own methods as well, that should be the standard way to mutate the property state
 
-#### Example implementation
+### Example implementation
 
 ```rust
 use std::collections::HashMap;
@@ -232,8 +232,15 @@ fn main() {
     }
 }
 ```
+### Props
+
 | _enum_ Property | description |
 | ------------------- | - |
 | `Name` | name of the `Artifact` i.e. _"Lightsaber"_ |
 | `Description` | description of the `Artifact` i.e. _"A real Jedi lightsaber"_ |
 | `Items` | a list of `Artifact` references (or corresponding IDs - WIP)  of the `Artifact` as _String_ |
+
+## Artifact
+
+### Overview
+_TODO_
